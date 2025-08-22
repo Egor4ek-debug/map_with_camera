@@ -7,6 +7,9 @@ from app.repositories.camera import CameraRepository
 from app.services.camera import CameraService
 
 
-def get_camera_service(session: AsyncSession = Depends(get_session)) -> ICameraService:
-    repo = CameraRepository(session=session)
-    return CameraService(repo=repo)
+def get_camera_repo(session: AsyncSession = Depends(get_session)) -> CameraRepository:
+    return CameraRepository(session)
+
+
+def get_camera_service(repo: CameraRepository = Depends(get_camera_repo)) -> ICameraService:
+    return CameraService(repo)

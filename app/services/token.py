@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException, status
@@ -5,7 +6,7 @@ from jose import JWTError, jwt
 
 from app.interfaces.token_service import ITokenService
 
-SECRET_KEY = "VERY_SECRET_KEY"
+SECRET_KEY = os.environ["SECRET_KEY"]
 ALGORITHM = "HS256"
 
 

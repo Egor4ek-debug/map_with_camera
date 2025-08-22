@@ -31,7 +31,7 @@ class CameraService(ICameraService):
             if cached:
                 return CameraFeatureCollection.model_validate_json(cached)
 
-        cameras = await CameraRepository.get_all_cameras_with_filters_from_db(filters)
+        cameras = await self.repo.get_all_cameras_with_filters_from_db(filters)
 
         filtered = []
         for camera in cameras:
