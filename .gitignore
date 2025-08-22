@@ -1,0 +1,5 @@
+__pycache__/
+
+db/migrations/versions
+db/migrations/versions/*.pyc
+db/migrations/versions/__pycache__/
